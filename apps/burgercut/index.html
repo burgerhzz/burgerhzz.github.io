@@ -1032,7 +1032,7 @@
     <div class="eyebrow">▸ Premiere Pro 外掛 · 自動剪靜音 · macOS</div>
     <h1>burger<em>Cut</em></h1>
     <div class="lede lo">
-      <p>yo 這裡是 burgerCut</p>
+      <p>yo 這裡是 burgerCut Silences</p>
       <p>幫 PR 剪輯師把講話中間的空白通通剪掉！</p>
       <p>準備安裝插件，以修尼原地起飛～</p>
     </div>
@@ -1100,7 +1100,7 @@
         <div class="dl"><a class="buy" href="https://storage.googleapis.com/burgersub-test-downloads/burgerCut-Silences-0.1.1-arm64.dmg">▸ 下載 burgerCut Silences（75 MB）</a></div>
         <p class="quit-tip lo">⚠ 安裝前請先完全結束 Premiere Pro（⌘Q），不然會裝不上去喔</p>
         <div class="vrow lo"><span>版本 <b>0.1.1</b></span><span>發布：2026年12月2日</span><span>75 MB</span><a class="whatsnew" href="#notes">按我！看「版本更新」</a></div>
-        <div class="sha-row"><b>SHA-256</b> <span class="sha">964c687dc16f2b4500d79088314c92868665d7c32e2a04a36c18a22febc291a5</span></div>
+        <div class="sha-row"><b>SHA-256</b> <span class="sha">8286f5d8511bbd7d0cdea541e99e8055216983819685e5bb5cf364d979f08c4a</span></div>
       </article>
     </div>
     <p class="pre lo"><b>下載前</b>：需要 Apple Silicon（M 系列）Mac。有裝 burgerSub 的話會直接借用它的分析環境，不會重複安裝。<a href="#faq">常見問題 ›</a></p>
@@ -1170,7 +1170,7 @@
     <div class="sub-h" id="remove"><h3>移除</h3></div>
     <article class="card">
       <ul class="feat">
-        <li><span>刪除 <code>~/Library/Application Support/Adobe/CEP/extensions/com.burgerhzz.burgercut</code>，以及整個 <code>~/Library/Application Support/burgerCut/</code>。</span></li>
+        <li><span>刪除 <code>~/Library/Application Support/Adobe/CEP/extensions/com.burgerhzz.burgercut</code>，以及整個 <code>~/Library/Application Support/burgerCut Silences/</code>。</span></li>
         <li><span>burgerSub 的資料夾不用動，burgerCut Silences 只是借用它的環境。</span></li>
       </ul>
       <p class="desc">在 Finder 按 ⌘⇧G，貼上路徑就能找到這些資料夾。</p>
@@ -1249,8 +1249,8 @@
   }
   function applied() {
     layout(true);
-    q('seqtab').innerHTML = '✕ ▪ 訪談_v1 &nbsp;✕ ▪ <b style="color:#fff;font-weight:500">訪談_v1_burgerCut</b> <span>≡</span>';
-    q('progtab').innerHTML = 'Program: 訪談_v1_burgerCut <span>≡</span>';
+    q('seqtab').innerHTML = '✕ ▪ 訪談_v1 &nbsp;✕ ▪ <b style="color:#fff;font-weight:500">訪談_v1_burgerCut Silences</b> <span>≡</span>';
+    q('progtab').innerHTML = 'Program: 訪談_v1_burgerCut Silences <span>≡</span>';
     st.className = 'bc-status ok'; st.textContent = '完成！剪掉 ' + CUTS.length + ' 段，放到新序列了 ヽ(・∀・)ノ';
   }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
