@@ -956,6 +956,42 @@
   .howto li { counter-increment: st; display: flex; gap: 14px; align-items: baseline; font-size: 13px; color: var(--txt); line-height: 1.8; }
   .howto li::before { content: "0" counter(st); flex: none; font-size: 11px; letter-spacing: .12em; color: var(--pnl); }
   .howto li b { color: var(--ink); font-weight: 500; }
+
+  /* ── 首頁示範：Premiere 畫面＋burgerCut 面板（版型同 burgerSub 頁的 .show／.pane-p／.ui） ── */
+  .show-stage .cursor { position:absolute; left:0; top:0; width:22px; height:22px; z-index:6; pointer-events:none;
+    transition:transform .7s cubic-bezier(.45,.05,.3,1); }
+  .show-stage .cursor.press { animation:bcpress .22s ease; }
+  @keyframes bcpress { 50% { scale:.8; } }
+  .ui .bc-name { color:#2d7ff9; font-size:14px; font-weight:700; margin-left:-3px; }
+  .ui .bc-row { display:flex; align-items:center; gap:6px; margin:8px 0 6px; }
+  .ui .bc-row .inp { flex:1; }
+  .ui .b.tap { filter:brightness(1.35); transform:scale(.96); }
+  .ui .b { transition:filter .15s, transform .15s; }
+  .ui .bc-wave { position:relative; height:92px; background:#1b1b1b; border:1px solid #333; border-radius:3px; overflow:hidden; }
+  .ui .bc-wave svg { position:absolute; inset:0; width:100%; height:100%; }
+  .ui .bc-wave .bc-cut { fill:#c2453d; opacity:0; transition:opacity .5s; }
+  .ui .bc-wave .bc-bars { opacity:.25; transition:opacity .5s; }
+  .ui .bc-wave.on .bc-cut { opacity:.55; } .ui .bc-wave.on .bc-bars { opacity:1; }
+  .ui .bc-wave .bc-empty { position:absolute; inset:0; display:grid; place-items:center; color:#777; font-size:11px; transition:opacity .3s; }
+  .ui .bc-wave.on .bc-empty { opacity:0; }
+  .ui .bc-leg { display:flex; gap:10px; margin:5px 0 8px; font-size:10px; color:#888; }
+  .ui .bc-leg i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
+  .ui .bc-stats { display:flex; gap:5px; margin-bottom:8px; }
+  .ui .bc-stats div { flex:1; background:#1b1b1b; border:1px solid #333; border-radius:3px; padding:3px 6px; }
+  .ui .bc-stats span { display:block; color:#888; font-size:9.5px; }
+  .ui .bc-stats b { color:#eee; font-size:13px; font-variant-numeric:tabular-nums; }
+  .ui .bc-stats b.g { color:#3fb06f; }
+  .ui .bc-slider { position:relative; height:4px; background:#3d3d3d; border-radius:2px; margin:9px 2px 12px; }
+  .ui .bc-slider i { position:absolute; left:0; top:0; bottom:0; width:31%; background:#2d7ff9; border-radius:2px; }
+  .ui .bc-slider u { position:absolute; left:31%; top:50%; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:#fff; }
+  .ui .bc-status { margin-top:8px; padding:5px 8px; min-height:26px; background:#242424; border-left:3px solid #444; border-radius:3px; color:#aaa; font-size:10.5px; transition:background .3s, border-color .3s; }
+  .ui .bc-status.ok { background:#1f3a2e; border-left-color:#3c9c6b; color:#d4d4d4; }
+  .pp .bc-seg { position:absolute; top:1px; bottom:1px; transition:left .8s cubic-bezier(.5,0,.2,1), width .8s cubic-bezier(.5,0,.2,1), background .4s; overflow:hidden; border-radius:1px; }
+  .pp .bc-seg.v { background:#2a5d9e; } .pp .bc-seg.a { background:#3a7a4c; }
+  .pp .bc-seg.a::after { content:""; position:absolute; inset:2px 0; background:repeating-linear-gradient(90deg,#9fe6a8 0 1px,transparent 1px 2px); opacity:.65; }
+  .pp .bc-seg.cut.mark { background:#8a2f2a; } .pp .bc-seg.cut.mark::after { opacity:.15; }
+  .pp .bc-lbl { position:absolute; left:3px; top:3px; font-size:7.5px; color:#e8e8ff; z-index:1; white-space:nowrap; pointer-events:none; }
+  @media (prefers-reduced-motion: reduce) { .show-stage .cursor { display:none; } }
 </style>
 </head>
 <body>
@@ -987,11 +1023,11 @@
   </div>
 </div>
 <nav class="jump" aria-label="頁內導覽"><div class="wrap">
-  <a href="#download"><b>01</b>下載</a><a href="#howto"><b>02</b>怎麼用</a><a href="#notes"><b>03</b>版本更新</a><a href="#faq"><b>04</b>FAQ</a>
+  <a href="#download"><b>01</b>下載</a><a href="#features"><b>02</b>功能</a><a href="#howto"><b>03</b>怎麼用</a><a href="#notes"><b>04</b>版本更新</a><a href="#faq"><b>05</b>FAQ</a>
 </div></nav>
 
 <div class="wrap">
-  <header class="hero">
+  <header class="hero hero2">
     <div class="hero-txt">
     <div class="eyebrow">▸ Premiere Pro 外掛 · 自動剪靜音 · macOS</div>
     <h1>burger<em>Cut</em></h1>
@@ -1001,6 +1037,49 @@
       <p>準備安裝插件，以修尼原地起飛～</p>
     </div>
     <div class="cta"><a class="buy" href="#download">▸ 前往下載</a><a class="buy ghost" href="#howto">先看怎麼用</a></div>
+    </div>
+    <div class="show" id="show" aria-label="burgerCut Silences 在 Premiere 裡的畫面（示意）">
+      <div class="show-box" id="show-box"><div class="show-stage" id="show-stage"><div class="win-pr" aria-hidden="true"><div class="pane pane-p"><div class="prbg pp" aria-hidden="true">
+              <div class="pp-prog">
+                <div class="pp-tab" data-k="progtab">Program: 訪談_v1 <span>≡</span></div>
+                <div class="pp-rul"></div>
+                <div class="pp-video"></div>
+                <div class="pp-info"><b>00:00:42:10</b><span class="pp-dd">27% ⌄</span><span style="flex:1"></span><span class="pp-dd">Full ⌄</span><span>🔧</span></div>
+                <div class="pp-scrub"><i></i></div>
+                <div class="pp-trans"><span>◆</span><span>{</span><span>}</span><span>⇤</span><span>◀︎</span><span>▶</span><span>▶︎</span><span>⇥</span></div>
+              </div>
+              <div class="pp-seq">
+                <div class="pp-tab" data-k="seqtab">✕ ▪ 訪談_v1 <span>≡</span></div>
+                <div class="pp-tc">00:00:42:10</div>
+                <div class="pp-tools"><span>⇥</span><span>∩</span><span>⊞</span><span>⇆</span><span>◆</span><span>🔧</span></div>
+                <div class="pp-ruler"><span style="left:1%">:00:00</span><span style="left:28%">00:01:40:00</span></div>
+                <div class="pp-rows">
+                  <div class="pp-row"><div class="pp-th"><em class="lk">⊡</em><span class="nm">V3</span><em>▭</em><em>◉</em></div><div class="pp-lane"></div></div>
+                  <div class="pp-row"><div class="pp-th"><em class="lk">⊡</em><span class="nm">V2</span><em>▭</em><em>◉</em></div><div class="pp-lane"></div></div>
+                  <div class="pp-row"><div class="pp-th"><em class="lk">⊡</em><span class="nm sel">V1</span><em>▭</em><em>◉</em></div><div class="pp-lane" data-track="v"><span class="bc-lbl">訪談.mp4</span></div></div>
+                  <div class="pp-row a"><div class="pp-th a"><em class="lk">⊡</em><span class="nm sel">A1</span><em>▭</em><em>M&nbsp;S</em></div><div class="pp-lane" data-track="a"></div></div>
+                  <div class="pp-row a"><div class="pp-th a"><em class="lk">⊡</em><span class="nm">A2</span><em>▭</em><em>M&nbsp;S</em></div><div class="pp-lane"></div></div>
+                </div>
+              </div>
+              <div class="pp-tabs"><span>Effects</span><span>Libraries</span><span class="on">burgerCut Silences</span></div>
+            </div><span class="pane-tag"><span class="pr xs" aria-hidden="true">Pr</span>在 Premiere Pro 裡</span><div class="h-win"><div class="ui panel"><div class="chrome"><span class="pr sm" aria-hidden="true">Pr</span><b>burgerCut Silences ☰</b></div><div class="in">
+  <div class="ident"><strong>burgerCut</strong><span class="bc-name">Silences</span><span class="v">v0.1.0</span></div>
+  <div class="seqbar"><svg class="seqi" viewBox="0 0 20 20" aria-hidden="true" style="width:16px;height:16px;flex:none"><rect x="2" y="4" width="11" height="3" rx="1.2" fill="#5b9dff"/><rect x="6" y="9" width="12" height="3" rx="1.2" fill="#5fd0a5"/><rect x="2" y="14" width="8" height="3" rx="1.2" fill="#3fb8c9"/><line x1="9.5" y1="1.5" x2="9.5" y2="18.5" stroke="#ddd" stroke-width="1.2"/></svg><span class="seqtag">序列</span><span class="seqn">訪談_v1</span><span class="muted">3:20</span></div>
+  <div class="bc-row"><span class="muted" style="font-size:11px">分析音軌</span><span class="inp sel">A1</span><span class="b pri" data-k="analyze">分析</span></div>
+  <div class="sec2"><b>音波預覽</b><span class="muted">紅色是會剪掉的地方</span></div>
+  <div class="bc-wave" data-k="wave"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="bc-empty">按「分析」看音波</div></div>
+  <div class="bc-leg"><span><i style="background:#3fb06f"></i>保留</span><span><i style="background:#c2453d"></i>剪掉</span><span><i style="background:#ffd166;height:2px;vertical-align:2px"></i>人聲門檻</span></div>
+  <div class="bc-stats"><div><span>原本</span><b>3:20</b></div><div><span>剪完</span><b data-k="after">—</b></div><div><span>剪掉</span><b class="g" data-k="saved">—</b></div></div>
+  <div class="sec2"><b>剪法</b></div>
+  <div class="tabs2"><span>緊湊</span><span>標準</span><span class="on">從容</span></div>
+  <div class="sec2" style="margin-top:6px"><b style="font-weight:400;color:#ccc">人聲門檻</b><span class="muted" style="color:#eee">0.35</span></div>
+  <div class="bc-slider"><i></i><u></u></div>
+  <div class="b wide pri" data-k="apply">剪好放到新序列</div>
+  <div class="bc-status" data-k="status">先按「分析」</div>
+</div></div></div></div></div>
+        <svg class="cursor" id="bc-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 11-6.2 1 3.6 7.2-2.6 1.3-3.6-7.2L5 20z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </div></div>
+      <div class="show-cap"><span>分析 → 看音波 → 剪好放到新序列</span><span>示意畫面</span></div>
     </div>
   </header>
 
@@ -1025,6 +1104,24 @@
       </article>
     </div>
     <p class="pre lo"><b>下載前</b>：需要 Apple Silicon（M 系列）Mac。有裝 burgerSub 的話會直接借用它的分析環境，不會重複安裝。<a href="#faq">常見問題 ›</a></p>
+  </section>
+
+  <section id="features">
+    <div class="head"><h2>產品功能</h2><span class="n">[burgerCut Silences]</span><hr></div>
+    <div class="fx lo" style="grid-template-columns:minmax(0,1fr)">
+      <div class="fx-col fx-p">
+        <h3><span class="pr xs" aria-hidden="true">Pr</span>burgerCut Silences</h3>
+        <ul>
+          <li><b>AI 聽人聲，不容易吃字</b><span>用 AI 判斷哪裡是人在講話，不只看音量；收音有底噪、講話比較小聲也不容易被剪到。也可以切回只看音量。</span></li>
+          <li><b>剪之前先看、先聽</b><span>面板裡直接看音波，紅色是會剪掉的地方；按播放能試聽剪完的樣子，可以拉近看細節。</span></li>
+          <li><b>門檻線直接拖</b><span>覺得剪太多或太少，在音波上拖黃色門檻線，結果馬上更新。</span></li>
+          <li><b>三種節奏一鍵切換</b><span>緊湊、標準、從容三種預設；也能自己調最短靜音、最短說話、剪點前後留多少。</span></li>
+          <li><b>剪好放到新序列</b><span>結果另存成一條新序列，原本的序列原封不動，不滿意隨時回去重來。</span></li>
+          <li><b>有 burgerSub 就不用重裝</b><span>已經裝了 burgerSub，會直接借用它的分析環境；沒有的話安裝程式會自己裝好。</span></li>
+          <li><b>全部在你的 Mac 上跑</b><span>分析不用連網，素材不會上傳。</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="howto">
@@ -1082,6 +1179,93 @@
     </p>
   </footer>
 </div>
+<script>
+/* 首頁示範：分析 → 音波標出要剪的地方 → 剪好放到新序列，時間軸上的空白收起來。版面縮放同 burgerSub 頁 */
+(function () {
+  var stage = document.getElementById('show-stage'), box = document.getElementById('show-box'); if (!stage) return;
+  function fit() { var k = Math.min(1, box.clientWidth / 760, box.clientHeight / 610); stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; return k; }
+  fit(); window.addEventListener('resize', fit);
+  function q(k) { return stage.querySelector('[data-k="' + k + '"]'); }
+  // 保留的段落（佔原長的比例），其餘是靜音；剪掉約 20%
+  var KEEP = [[0, .11], [.15, .31], [.355, .50], [.585, .74], [.79, .93], [.965, 1]];
+  var CUTS = []; for (var i = 0; i < KEEP.length - 1; i++) CUTS.push([KEEP[i][1], KEEP[i + 1][0]]);
+  var keptLen = KEEP.reduce(function (a, k) { return a + k[1] - k[0]; }, 0);
+  // 音波：保留段有起伏，靜音段幾乎平的（固定亂數，每次長一樣）
+  var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  var svg = q('wave').querySelector('svg'), d = '', N = 200;
+  for (var j = 0; j < N; j++) {
+    var x = (j + .5) / N, sil = CUTS.some(function (c) { return x > c[0] + .006 && x < c[1] - .006; });
+    var h = sil ? 1 + rnd() * 2 : 8 + rnd() * 36 * (0.55 + 0.45 * Math.sin(j * .37));
+    d += 'M' + (x * 1000).toFixed(1) + ' ' + (50 - h).toFixed(1) + 'V' + (50 + h).toFixed(1);
+  }
+  svg.innerHTML = CUTS.map(function (c) { return '<rect class="bc-cut" x="' + c[0] * 1000 + '" y="0" width="' + (c[1] - c[0]) * 1000 + '" height="100"/>'; }).join('') +
+    '<path class="bc-bars" d="' + d + '" stroke="#3fb06f" stroke-width="3" fill="none"/>' +
+    '<line x1="0" y1="34" x2="1000" y2="34" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="6 4" class="bc-bars"/>';
+  // 時間軸：保留段＋靜音段依原位置排好，套用後靜音段寬度歸零、保留段往左靠
+  var SPAN = .56, L0 = .02, segs = [];
+  ['v', 'a'].forEach(function (t) {
+    var lane = stage.querySelector('[data-track="' + t + '"]');
+    KEEP.concat(CUTS).forEach(function (r, idx) {
+      var e = document.createElement('i'); e.className = 'bc-seg ' + t + (idx >= KEEP.length ? ' cut' : '');
+      e._r = r; e._keep = idx < KEEP.length; lane.appendChild(e); segs.push(e);
+    });
+  });
+  function layout(applied) {
+    var off = 0;
+    KEEP.forEach(function (k, i) { k._x = off; off += k[1] - k[0]; });
+    segs.forEach(function (e) {
+      var r = e._r, left, w;
+      if (!applied) { left = r[0]; w = r[1] - r[0]; }
+      else if (e._keep) { left = r._x; w = r[1] - r[0]; }
+      else { var before = KEEP.filter(function (k) { return k[1] <= r[0]; }); var last = before[before.length - 1]; left = last._x + last[1] - last[0]; w = 0; }
+      e.style.left = (L0 + left * SPAN) * 100 + '%'; e.style.width = (w * SPAN) * 100 + '%';
+    });
+  }
+  var cur = document.getElementById('bc-cursor'), wave = q('wave'), st = q('status');
+  function moveTo(el) {
+    var sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = sr.width / 760 || 1;
+    cur.style.transform = 'translate(' + ((r.left - sr.left + r.width * .55) / k) + 'px,' + ((r.top - sr.top + r.height * .55) / k) + 'px)';
+  }
+  function tap(el) { cur.classList.remove('press'); void cur.offsetWidth; cur.classList.add('press'); el.classList.add('tap'); setTimeout(function () { el.classList.remove('tap'); }, 220); }
+  function reset() {
+    wave.classList.remove('on'); q('after').textContent = '—'; q('saved').textContent = '—';
+    st.className = 'bc-status'; st.textContent = '先按「分析」';
+    q('seqtab').innerHTML = '✕ ▪ 訪談_v1 <span>≡</span>'; q('progtab').innerHTML = 'Program: 訪談_v1 <span>≡</span>';
+    segs.forEach(function (e) { e.classList.remove('mark'); }); layout(false);
+    cur.style.transition = 'none'; cur.style.transform = 'translate(560px,40px)'; void cur.offsetWidth; cur.style.transition = '';
+  }
+  function analyzed() {
+    wave.classList.add('on');
+    function mmss(t) { t = Math.round(t); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+    q('after').textContent = mmss(200 * keptLen); q('saved').textContent = mmss(200 * (1 - keptLen)) + '（' + Math.round((1 - keptLen) * 100) + '%）';
+    st.textContent = '分析好了！紅色的地方會被剪掉，可以先按播放聽聽看';
+    segs.forEach(function (e) { if (!e._keep) e.classList.add('mark'); });
+  }
+  function applied() {
+    layout(true);
+    q('seqtab').innerHTML = '✕ ▪ 訪談_v1 &nbsp;✕ ▪ <b style="color:#fff;font-weight:500">訪談_v1_burgerCut</b> <span>≡</span>';
+    q('progtab').innerHTML = 'Program: 訪談_v1_burgerCut <span>≡</span>';
+    st.className = 'bc-status ok'; st.textContent = '完成！剪掉 ' + CUTS.length + ' 段，放到新序列了 ヽ(・∀・)ノ';
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { reset(); analyzed(); applied(); return; }
+  var STEPS = [
+    [0, reset],
+    [600, function () { moveTo(q('analyze')); }],
+    [1500, function () { tap(q('analyze')); st.textContent = '分析中…'; }],
+    [2400, analyzed],
+    [4600, function () { moveTo(q('apply')); }],
+    [5500, function () { tap(q('apply')); st.textContent = '剪接中…'; }],
+    [6300, applied],
+    [10500, null]
+  ];
+  function run() {
+    STEPS.forEach(function (s) { if (s[1]) setTimeout(s[1], s[0]); });
+    setTimeout(run, STEPS[STEPS.length - 1][0]);
+  }
+  run();
+})();
+</script>
 <script src="/bgm.js"></script>
 <script>
 /* 直接開 /apps/ 的進站閘門，跟首頁同一套：點擊就是瀏覽器要的出聲手勢 */
